@@ -1,0 +1,116 @@
+{
+  "id": "module-09",
+  "order": 9,
+  "title": "NumPy",
+  "businessDomain": "retail",
+  "xpReward": 120,
+  "lessons": [
+    {
+      "id": "module-09-lesson-01",
+      "title": "Analyzing KPIs with NumPy Arrays",
+      "estimatedMinutes": 25,
+      "businessDomain": "retail",
+      "learn": {
+        "whatItIs": "NumPy is a library for fast numerical computing built around the array — like a list, but built for math. np.mean(), np.median(), and np.std() compute statistics across an entire array in one call, and arrays support 'vector operations' (applying math to every element at once).",
+        "whyItMatters": "Plain Python loops get slow on large numeric datasets. NumPy is the numerical foundation almost every data science tool (including Pandas) is built on top of.",
+        "whenToUseIt": "Use NumPy any time you're doing numeric calculations across an entire column or array of values — averages, standard deviation, or applying the same formula to every number at once."
+      },
+      "businessScenario": {
+        "title": "Sales Analytics",
+        "narrative": "Leadership wants a statistical summary of this quarter's weekly revenue figures: the average, the median (to check if a few huge weeks are skewing the average), the standard deviation (how much revenue varies week to week), and every week's revenue after a 5% company-wide upward forecast adjustment."
+      },
+      "guidedExample": [
+        {
+          "code": "import numpy as np",
+          "explanation": "np is the near-universal convention for importing NumPy — you'll see it in essentially every data science codebase."
+        },
+        {
+          "code": "weekly_revenue = np.array([18500, 21200, 17800, 24100, 19600])",
+          "explanation": "np.array() converts a regular Python list into a NumPy array, unlocking vectorized math and statistics functions."
+        },
+        {
+          "code": "average_revenue = np.mean(weekly_revenue)",
+          "explanation": "np.mean() computes the average across the whole array in one call — no loop needed."
+        },
+        {
+          "code": "revenue_std = np.std(weekly_revenue)",
+          "explanation": "np.std() computes the standard deviation — a measure of how spread out the values are around the average.",
+          "bestPractice": "A high std relative to the mean signals volatile, unpredictable revenue — often worth flagging to leadership."
+        },
+        {
+          "code": "adjusted_revenue = weekly_revenue * 1.05",
+          "explanation": "This is a vector operation — multiplying the entire array by 1.05 applies a 5% increase to every single week at once, without writing a loop.",
+          "commonMistakes": ["Trying weekly_revenue * 1.05 on a plain Python list (not a NumPy array) doesn't do element-wise math — it repeats the list, which is a common and confusing bug."]
+        }
+      ],
+      "challenge": {
+        "prompt": "Given `unit_sales = np.array([142, 89, 205, 176, 63, 198])` (units sold per store), calculate `average_sales` (mean), `median_sales` (median), and `sales_std` (standard deviation). Then calculate `sales_after_promo`, applying a 12% increase to every store's sales using a vector operation (multiply by 1.12). Print all four.",
+        "starterCode": "import numpy as np\n\nunit_sales = np.array([142, 89, 205, 176, 63, 198])\n\naverage_sales = \nmedian_sales = \nsales_std = \nsales_after_promo = \n\nprint(average_sales, median_sales, sales_std, sales_after_promo)\n",
+        "packages": ["numpy"],
+        "validators": [
+          {
+            "kind": "variables",
+            "expected": {
+              "average_sales": 145.5,
+              "median_sales": 159.0,
+              "sales_std": 53.59959576962
+            }
+          }
+        ],
+        "hints": [
+          { "level": 1, "text": "np.mean(), np.median(), and np.std() all take the array as their single argument." },
+          { "level": 2, "text": "sales_after_promo doesn't need a NumPy function at all — just multiply the array directly by 1.12, and NumPy applies it to every element." },
+          { "level": 3, "text": "average_sales = np.mean(unit_sales), median_sales = np.median(unit_sales), sales_std = np.std(unit_sales), sales_after_promo = unit_sales * 1.12" }
+        ],
+        "solutionCode": "import numpy as np\n\nunit_sales = np.array([142, 89, 205, 176, 63, 198])\n\naverage_sales = np.mean(unit_sales)\nmedian_sales = np.median(unit_sales)\nsales_std = np.std(unit_sales)\nsales_after_promo = unit_sales * 1.12\n\nprint(average_sales, median_sales, sales_std, sales_after_promo)",
+        "solutionExplanation": "np.mean, np.median, and np.std each reduce the whole array down to one summary number. sales_after_promo is different — it's a vector operation, so multiplying the array by 1.12 returns a new array of the same length, with every value scaled up by 12%, rather than a single number.",
+        "businessContext": "This mix of 'summary statistics' (mean/median/std) plus 'apply to every row' (vector operations) is the exact pattern behind almost any KPI dashboard or forecasting adjustment.",
+        "alternativeSolution": "unit_sales.mean(), unit_sales.std(), and unit_sales.mean() can also be called as methods directly on the array (e.g. unit_sales.mean()) instead of as np.mean(unit_sales) — both are equivalent and commonly seen.",
+        "bestPractices": [
+          "Import NumPy as np — it's the near-universal convention.",
+          "Check median alongside mean — a big gap between them signals skewed data (a few extreme values pulling the average).",
+          "Vector operations (array * scalar) replace what would otherwise be a manual loop."
+        ]
+      },
+      "quiz": [
+        {
+          "question": "What does weekly_revenue * 1.05 do if weekly_revenue is a NumPy array?",
+          "options": [
+            { "text": "Repeats the array 1.05 times (invalid)", "correct": false },
+            { "text": "Multiplies every element in the array by 1.05", "correct": true },
+            { "text": "Raises a TypeError", "correct": false },
+            { "text": "Multiplies only the first element", "correct": false }
+          ],
+          "explanation": "This is a vector operation — NumPy applies the multiplication to every element in the array simultaneously, returning a new array."
+        },
+        {
+          "question": "Why might you check both the mean and the median of a dataset?",
+          "options": [
+            { "text": "They always give the same answer, so it's just a sanity check", "correct": false },
+            { "text": "A big difference between them signals the data is skewed by extreme values", "correct": true },
+            { "text": "Median is only for text data", "correct": false },
+            { "text": "Mean only works on NumPy arrays, median only works on lists", "correct": false }
+          ],
+          "explanation": "The mean is sensitive to extreme outliers, while the median isn't — a large gap between them is a strong signal of skewed data."
+        }
+      ],
+      "summary": {
+        "keyTakeaways": [
+          "NumPy arrays support vectorized math — operations apply to every element at once, no loop required.",
+          "np.mean(), np.median(), and np.std() compute summary statistics across an entire array.",
+          "A plain Python list does not behave the same way under * — only NumPy arrays do element-wise math."
+        ],
+        "commonMistakes": [
+          "Applying array-style math (array * 1.05) to a plain Python list, which doesn't do what you'd expect.",
+          "Only checking the mean and missing a skew that the median would have revealed."
+        ],
+        "interviewTips": [
+          "Being able to explain vectorization — and why it's faster than a Python loop — is a common NumPy interview question."
+        ],
+        "realWorldApplications": [
+          "KPI dashboards, forecasting adjustments, and any calculation applied uniformly across a whole numeric column."
+        ]
+      }
+    }
+  ]
+}

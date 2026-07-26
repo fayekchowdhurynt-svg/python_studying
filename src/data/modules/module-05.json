@@ -1,0 +1,109 @@
+{
+  "id": "module-05",
+  "order": 5,
+  "title": "Loops",
+  "businessDomain": "retail",
+  "xpReward": 100,
+  "lessons": [
+    {
+      "id": "module-05-lesson-01",
+      "title": "Summing Records with Loops",
+      "estimatedMinutes": 20,
+      "businessDomain": "retail",
+      "learn": {
+        "whatItIs": "A for loop repeats a block of code once for each item in a collection. range(n) generates a sequence of numbers, often used to loop a specific number of times.",
+        "whyItMatters": "Almost every dataset-level calculation — totals, counts, averages — means doing the same operation on every record. Loops are how you do that without writing the same line hundreds of times.",
+        "whenToUseIt": "Use a for loop any time you need to process every item in a list one at a time."
+      },
+      "businessScenario": {
+        "title": "Monthly Sales Report",
+        "narrative": "You have a list of daily sales totals for one month and need to calculate the total sales for the month, plus count how many days had sales over $1,000 (a 'strong day')."
+      },
+      "guidedExample": [
+        {
+          "code": "daily_sales = [820, 1450, 990, 1200, 675]",
+          "explanation": "A list representing five days of sales — in a real report this might be 30 or 31 days."
+        },
+        {
+          "code": "total_sales = 0",
+          "explanation": "This is an accumulator — a variable that starts at zero and gets added to inside the loop.",
+          "commonMistakes": ["Forgetting to initialize the accumulator before the loop — using an undefined variable inside the loop raises a NameError."]
+        },
+        {
+          "code": "strong_days = 0",
+          "explanation": "A second accumulator, this time counting rather than summing."
+        },
+        {
+          "code": "for day_total in daily_sales:\n    total_sales += day_total",
+          "explanation": "The loop visits each value in daily_sales one at a time, naming it day_total, and += adds it to the running total.",
+          "bestPractice": "total_sales += day_total is shorthand for total_sales = total_sales + day_total."
+        },
+        {
+          "code": "    if day_total > 1000:\n        strong_days += 1",
+          "explanation": "This nested if runs inside the loop for every day, incrementing strong_days whenever that day's sales exceed $1,000.",
+          "commonMistakes": ["This line must be indented one level deeper than the for line to be considered 'inside' the loop."]
+        }
+      ],
+      "challenge": {
+        "prompt": "Given `daily_sales = [430, 1620, 990, 2100, 540, 1780, 860]`, use a for loop to calculate `total_sales` (the sum of all days) and `strong_days` (a count of how many days had sales greater than 1000). Print both.",
+        "starterCode": "daily_sales = [430, 1620, 990, 2100, 540, 1780, 860]\n\ntotal_sales = 0\nstrong_days = 0\n\nfor day_total in daily_sales:\n    # add day_total to total_sales\n    \n    # if day_total > 1000, increment strong_days\n    \n\nprint(total_sales, strong_days)\n",
+        "validators": [
+          { "kind": "variables", "expected": { "total_sales": 8320, "strong_days": 3 } }
+        ],
+        "hints": [
+          { "level": 1, "text": "Inside the loop, add day_total to total_sales using +=." },
+          { "level": 2, "text": "Also inside the loop, use an if statement to check if day_total is greater than 1000, and if so, add 1 to strong_days using +=." },
+          { "level": 3, "text": "total_sales += day_total, then if day_total > 1000: strong_days += 1" }
+        ],
+        "solutionCode": "daily_sales = [430, 1620, 990, 2100, 540, 1780, 860]\n\ntotal_sales = 0\nstrong_days = 0\n\nfor day_total in daily_sales:\n    total_sales += day_total\n    if day_total > 1000:\n        strong_days += 1\n\nprint(total_sales, strong_days)",
+        "solutionExplanation": "Both accumulators start at 0 before the loop. Each iteration adds that day's value to total_sales, and separately checks whether it exceeds 1000 to conditionally increment strong_days. The two operations happen independently within the same loop pass.",
+        "businessContext": "This 'accumulate while checking a condition' pattern is behind almost every summary report — total revenue plus a count of days/orders/customers meeting some threshold, in a single pass through the data.",
+        "alternativeSolution": "total_sales could also be calculated in one line without a loop using Python's built-in sum(daily_sales) — worth knowing, but the loop version generalizes to cases (like strong_days) that sum() alone can't handle.",
+        "bestPractices": [
+          "Always initialize accumulator variables to 0 before the loop starts.",
+          "Use += rather than rewriting the full addition each time.",
+          "You can combine multiple calculations in a single loop pass rather than looping over the same data twice."
+        ]
+      },
+      "quiz": [
+        {
+          "question": "What is an 'accumulator' variable used for in a loop?",
+          "options": [
+            { "text": "Storing the loop's current index only", "correct": false },
+            { "text": "Building up a running total or count across iterations", "correct": true },
+            { "text": "Stopping the loop early", "correct": false },
+            { "text": "Storing the original unmodified list", "correct": false }
+          ],
+          "explanation": "An accumulator starts at an initial value (usually 0) before the loop and is updated on each iteration to build up a total, count, or combined result."
+        },
+        {
+          "question": "What would happen if total_sales = 0 were placed inside the for loop instead of before it?",
+          "options": [
+            { "text": "No difference at all", "correct": false },
+            { "text": "total_sales would reset to 0 every iteration, losing the running total", "correct": true },
+            { "text": "It would cause a syntax error", "correct": false },
+            { "text": "The loop would run twice as fast", "correct": false }
+          ],
+          "explanation": "Placing the reset inside the loop means it re-executes every iteration, wiping out whatever was accumulated so far — a very common bug."
+        }
+      ],
+      "summary": {
+        "keyTakeaways": [
+          "for loops repeat a block of code once per item in a collection.",
+          "Accumulator variables must be initialized before the loop, not inside it.",
+          "You can combine multiple calculations (sum, count, filter) in a single loop pass."
+        ],
+        "commonMistakes": [
+          "Resetting an accumulator inside the loop by accident.",
+          "Incorrect indentation causing code to run outside the loop when it should be inside (or vice versa)."
+        ],
+        "interviewTips": [
+          "Explaining the accumulator pattern clearly is a strong signal in interviews — it's the core building block behind most aggregate calculations."
+        ],
+        "realWorldApplications": [
+          "Monthly/quarterly report totals, counting orders above a threshold, building any kind of running summary from row-level data."
+        ]
+      }
+    }
+  ]
+}

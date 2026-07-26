@@ -1,0 +1,110 @@
+{
+  "id": "module-04",
+  "order": 4,
+  "title": "Conditional Statements",
+  "businessDomain": "finance",
+  "xpReward": 100,
+  "lessons": [
+    {
+      "id": "module-04-lesson-01",
+      "title": "Automating Decisions with if / elif / else",
+      "estimatedMinutes": 20,
+      "businessDomain": "finance",
+      "learn": {
+        "whatItIs": "if, elif, and else let your code take different actions depending on a condition — the building blocks of any automated decision.",
+        "whyItMatters": "Businesses automate decisions constantly: approve or deny a loan, apply a discount tier, flag a transaction as suspicious. All of these are conditional logic.",
+        "whenToUseIt": "Use conditionals any time the correct action depends on checking one or more values against rules."
+      },
+      "businessScenario": {
+        "title": "Loan Approval System",
+        "narrative": "The bank's lending team wants a first-pass automated screen: applicants with a credit score of 700 or above and income of at least $40,000 are auto-approved; applicants with a credit score between 600 and 699 are sent to manual review; everyone else is auto-denied."
+      },
+      "guidedExample": [
+        {
+          "code": "credit_score = 720\nincome = 55000",
+          "explanation": "The applicant's data, which would normally come from a database record."
+        },
+        {
+          "code": "if credit_score >= 700 and income >= 40000:",
+          "explanation": "and requires both conditions to be true — this is the auto-approve rule.",
+          "commonMistakes": ["Using or here instead of and would incorrectly approve high-income applicants with bad credit."]
+        },
+        {
+          "code": "    decision = \"approved\"",
+          "explanation": "This line is indented — indentation is how Python knows this code belongs inside the if block.",
+          "commonMistakes": ["Inconsistent indentation (mixing tabs and spaces) causes an IndentationError."]
+        },
+        {
+          "code": "elif credit_score >= 600:",
+          "explanation": "elif only gets checked if the first if was False — this is the manual-review rule.",
+          "bestPractice": "Order conditions from most to least restrictive so each elif correctly narrows down what's left."
+        },
+        {
+          "code": "else:\n    decision = \"denied\"",
+          "explanation": "else catches everything that didn't match any earlier condition — the auto-deny case.",
+          "bestPractice": "Always include an else so every possible input has a defined outcome."
+        }
+      ],
+      "challenge": {
+        "prompt": "Write the decision logic for an applicant with `credit_score = 640` and `income = 32000`. Set a variable `decision` to \"approved\" if credit_score >= 700 and income >= 40000, \"manual_review\" if credit_score >= 600 (regardless of income), or \"denied\" otherwise. Print decision.",
+        "starterCode": "credit_score = 640\nincome = 32000\n\ndecision = \"\"\n\nif ____:\n    decision = \"approved\"\nelif ____:\n    decision = \"manual_review\"\nelse:\n    decision = \"denied\"\n\nprint(decision)\n",
+        "validators": [
+          { "kind": "variables", "expected": { "decision": "manual_review" } }
+        ],
+        "hints": [
+          { "level": 1, "text": "The first condition needs both credit_score and income to meet their thresholds — that's an 'and' condition." },
+          { "level": 2, "text": "The elif only needs to check credit_score, since it only runs when the first (stricter) condition already failed." },
+          { "level": 3, "text": "if credit_score >= 700 and income >= 40000: then elif credit_score >= 600:" }
+        ],
+        "solutionCode": "credit_score = 640\nincome = 32000\n\ndecision = \"\"\n\nif credit_score >= 700 and income >= 40000:\n    decision = \"approved\"\nelif credit_score >= 600:\n    decision = \"manual_review\"\nelse:\n    decision = \"denied\"\n\nprint(decision)",
+        "solutionExplanation": "credit_score=640 fails the first condition (needs >=700), so Python checks the elif: 640 >= 600 is True, so decision becomes \"manual_review\". income is irrelevant to the elif branch by design — it was only part of the strict approval rule.",
+        "businessContext": "This exact if/elif/else structure — strict auto-approve, middle manual-review band, catch-all deny — is the standard shape of a real underwriting or fraud-screening rule engine.",
+        "alternativeSolution": "The same logic could be written using a single combined boolean check per branch instead of relying on elif's implicit 'else if the above failed' behavior, but that requires repeating conditions and is more error-prone.",
+        "bestPractices": [
+          "Order if/elif branches from most restrictive to least restrictive.",
+          "Always include a final else so no input falls through undefined.",
+          "Use 'and' when every condition must hold, 'or' when any one is enough."
+        ]
+      },
+      "quiz": [
+        {
+          "question": "In an if/elif/else chain, when does the elif block run?",
+          "options": [
+            { "text": "Always, in addition to if", "correct": false },
+            { "text": "Only if the if condition was False and the elif condition is True", "correct": true },
+            { "text": "Only if both if and elif are True", "correct": false },
+            { "text": "Never, if there's an else present", "correct": false }
+          ],
+          "explanation": "elif is only evaluated if every condition above it was False, and it only runs if its own condition is True."
+        },
+        {
+          "question": "What's the difference between 'and' and 'or' in a condition?",
+          "options": [
+            { "text": "They behave identically", "correct": false },
+            { "text": "'and' requires all conditions true; 'or' requires at least one true", "correct": true },
+            { "text": "'or' requires all conditions true; 'and' requires at least one true", "correct": false },
+            { "text": "'and' is for numbers, 'or' is for text", "correct": false }
+          ],
+          "explanation": "'and' is true only when every joined condition is true; 'or' is true if any one of them is true."
+        }
+      ],
+      "summary": {
+        "keyTakeaways": [
+          "if/elif/else lets code branch based on conditions, evaluated top to bottom.",
+          "Only the first matching branch runs — later elif/else are skipped once one matches.",
+          "Indentation defines which lines belong to which branch in Python."
+        ],
+        "commonMistakes": [
+          "Using 'or' where 'and' was needed (or vice versa), silently approving/denying the wrong cases.",
+          "Forgetting a final else, leaving some inputs with no defined outcome."
+        ],
+        "interviewTips": [
+          "Be ready to trace through an if/elif/else chain by hand with specific input values — this is one of the most common live-coding warm-ups."
+        ],
+        "realWorldApplications": [
+          "Loan underwriting, fraud flagging, discount tiers, and shipping-eligibility rules are all built on this exact pattern."
+        ]
+      }
+    }
+  ]
+}

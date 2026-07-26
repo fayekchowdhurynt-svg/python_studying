@@ -1,0 +1,113 @@
+{
+  "id": "module-11",
+  "order": 11,
+  "title": "Data Cleaning",
+  "businessDomain": "retail",
+  "xpReward": 130,
+  "lessons": [
+    {
+      "id": "module-11-lesson-01",
+      "title": "Preparing a Messy Dataset for Analysis",
+      "estimatedMinutes": 25,
+      "businessDomain": "retail",
+      "learn": {
+        "whatItIs": "Real datasets almost always have missing values, inconsistent column names, and wrong data types. dropna() removes rows with missing values, fillna() fills them in instead, rename() fixes column names, astype() converts a column's type, and duplicated()/drop_duplicates() handle repeated rows.",
+        "whyItMatters": "No analysis is trustworthy if it's built on dirty data — a missing value silently skewing an average, or a duplicate row double-counting a sale, will quietly produce wrong answers that look confident.",
+        "whenToUseIt": "Clean a dataset immediately after loading it and before running any calculation on it — this should be the very next step after head()/shape/describe()."
+      },
+      "businessScenario": {
+        "title": "Messy Customer Database",
+        "narrative": "customers.csv just arrived from an old system migration. Column names have inconsistent capitalization, some rows are missing a signup_date, and there's an accidental duplicate row. You need to clean it up before it can be trusted for any customer analysis."
+      },
+      "guidedExample": [
+        {
+          "code": "import pandas as pd\ncustomers = pd.read_csv(\"customers.csv\")",
+          "explanation": "Loading the raw, messy file exactly as it arrived — no cleaning yet."
+        },
+        {
+          "code": "customers = customers.rename(columns={\"CustName\": \"customer_name\"})",
+          "explanation": "rename() fixes inconsistent or unclear column names — here, standardizing to snake_case.",
+          "commonMistakes": ["Forgetting to reassign the result (customers = customers.rename(...)) — rename() returns a new DataFrame by default rather than modifying in place."]
+        },
+        {
+          "code": "customers = customers.dropna(subset=[\"signup_date\"])",
+          "explanation": "dropna(subset=[...]) removes only rows missing a value in that specific column, rather than dropping a row for any missing value anywhere.",
+          "bestPractice": "Prefer targeting a specific subset over a blanket dropna() so you don't lose rows for unrelated missing fields."
+        },
+        {
+          "code": "customers[\"loyalty_points\"] = customers[\"loyalty_points\"].fillna(0)",
+          "explanation": "fillna() replaces missing values with a specified default — here, treating a missing loyalty_points as 0 rather than dropping the row entirely.",
+          "commonMistakes": ["Using dropna() instead of fillna() here would delete otherwise-valid customer rows just because loyalty_points was blank."]
+        },
+        {
+          "code": "customers = customers.drop_duplicates()",
+          "explanation": "drop_duplicates() removes rows that are exact duplicates of another row — common after a data migration or repeated import."
+        }
+      ],
+      "challenge": {
+        "prompt": "customers.csv has been loaded for you as `customers`. It has a column named 'Email' that should be renamed to 'email'. Some rows are missing a value in 'signup_date' and should be dropped (using dropna with subset). Missing values in 'loyalty_points' should be filled with 0. Finally, remove any exact duplicate rows. Store the final result back into `customers`, then store its row count in `final_row_count`. Print final_row_count.",
+        "starterCode": "import pandas as pd\n\ncustomers = pd.read_csv(\"customers.csv\")\n\n# Rename 'Email' to 'email'\ncustomers = \n\n# Drop rows missing signup_date\ncustomers = \n\n# Fill missing loyalty_points with 0\ncustomers[\"loyalty_points\"] = \n\n# Remove exact duplicate rows\ncustomers = \n\nfinal_row_count = customers.shape[0]\nprint(final_row_count)\n",
+        "packages": ["pandas"],
+        "files": {
+          "customers.csv": "CustomerID,CustName,Email,signup_date,loyalty_points\n1,J. Alvarez,jalvarez@example.com,2025-11-02,120\n2,M. Chen,mchen@example.com,,300\n3,P. Shah,pshah@example.com,2025-11-05,\n4,T. Nguyen,tnguyen@example.com,2025-11-06,80\n4,T. Nguyen,tnguyen@example.com,2025-11-06,80\n5,R. Kim,rkim@example.com,,150\n6,S. Patel,spatel@example.com,2025-11-10,0\n"
+        },
+        "validators": [
+          { "kind": "variables", "expected": { "final_row_count": 4 } }
+        ],
+        "hints": [
+          { "level": 1, "text": "customers.rename(columns={\"Email\": \"email\"}) renames the column — remember to reassign the result back to customers." },
+          { "level": 2, "text": "customers.dropna(subset=[\"signup_date\"]) drops only rows missing that specific column. customers[\"loyalty_points\"].fillna(0) fills missing values in that column." },
+          { "level": 3, "text": "customers = customers.rename(columns={\"Email\": \"email\"}), customers = customers.dropna(subset=[\"signup_date\"]), customers[\"loyalty_points\"] = customers[\"loyalty_points\"].fillna(0), customers = customers.drop_duplicates()" }
+        ],
+        "solutionCode": "import pandas as pd\n\ncustomers = pd.read_csv(\"customers.csv\")\n\ncustomers = customers.rename(columns={\"Email\": \"email\"})\n\ncustomers = customers.dropna(subset=[\"signup_date\"])\n\ncustomers[\"loyalty_points\"] = customers[\"loyalty_points\"].fillna(0)\n\ncustomers = customers.drop_duplicates()\n\nfinal_row_count = customers.shape[0]\nprint(final_row_count)",
+        "solutionExplanation": "Starting from 7 rows: dropping the two rows with missing signup_date (M. Chen and R. Kim) leaves 5. loyalty_points' missing value (P. Shah's row) is filled with 0 rather than dropped, keeping that row. Then drop_duplicates() removes the exact duplicate T. Nguyen row, leaving a final 4 unique, complete rows.",
+        "businessContext": "This exact sequence — rename, targeted dropna, fillna, drop_duplicates — is close to the standard first-pass cleaning checklist run on nearly every raw dataset before it's trusted for analysis.",
+        "alternativeSolution": "Instead of dropping rows missing signup_date, you could fillna() them with a placeholder date if losing those customer records entirely wasn't acceptable — the right choice depends on the business question being asked.",
+        "bestPractices": [
+          "Decide dropna() vs fillna() per-column based on whether a missing value makes the row unusable, or just needs a sensible default.",
+          "Always target dropna() with subset=[...] rather than dropping any row with any missing value anywhere.",
+          "Run drop_duplicates() after other cleaning steps, since cleaning can sometimes reveal rows that are now identical."
+        ]
+      },
+      "quiz": [
+        {
+          "question": "What's the risk of calling dropna() with no subset argument, instead of dropna(subset=[\"signup_date\"])?",
+          "options": [
+            { "text": "There's no difference", "correct": false },
+            { "text": "It would drop any row missing a value in any column, losing more data than intended", "correct": true },
+            { "text": "It would raise an error", "correct": false },
+            { "text": "It only works on numeric columns", "correct": false }
+          ],
+          "explanation": "A blanket dropna() removes a row if it's missing a value anywhere, which can delete far more rows than intended when you only care about one specific column."
+        },
+        {
+          "question": "When should you use fillna() instead of dropna()?",
+          "options": [
+            { "text": "Never — always drop missing rows", "correct": false },
+            { "text": "When a sensible default value exists and the row is still useful without that field", "correct": true },
+            { "text": "Only on text columns", "correct": false },
+            { "text": "fillna() and dropna() always give the same result", "correct": false }
+          ],
+          "explanation": "fillna() is the right choice when a missing value has a reasonable default (like 0 loyalty points) and the rest of the row is still valuable — dropna() should be reserved for cases where the row is genuinely unusable without that field."
+        }
+      ],
+      "summary": {
+        "keyTakeaways": [
+          "rename() standardizes column names; remember it returns a new DataFrame unless you reassign it.",
+          "dropna(subset=[...]) targets specific columns; fillna() fills gaps instead of removing rows.",
+          "drop_duplicates() removes exact duplicate rows, common after migrations or repeated imports."
+        ],
+        "commonMistakes": [
+          "Forgetting to reassign the result of rename()/dropna()/drop_duplicates() back to the DataFrame variable.",
+          "Using dropna() where fillna() would have preserved otherwise-valid data."
+        ],
+        "interviewTips": [
+          "Being asked to walk through a data-cleaning checklist for a messy CSV is an extremely common take-home or live exercise."
+        ],
+        "realWorldApplications": [
+          "Every dataset from a migration, form submission, or manual entry needs this kind of cleaning pass before it can be trusted."
+        ]
+      }
+    }
+  ]
+}

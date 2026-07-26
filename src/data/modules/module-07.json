@@ -1,0 +1,116 @@
+{
+  "id": "module-07",
+  "order": 7,
+  "title": "Dictionaries",
+  "businessDomain": "retail",
+  "xpReward": 100,
+  "lessons": [
+    {
+      "id": "module-07-lesson-01",
+      "title": "Looking Up Customer Records with Dictionaries",
+      "estimatedMinutes": 20,
+      "businessDomain": "retail",
+      "learn": {
+        "whatItIs": "A dictionary stores key-value pairs — instead of accessing items by position (like a list), you access them by a named key, e.g. customer[\"email\"].",
+        "whyItMatters": "Real business records are almost never just a flat list of numbers — a customer, order, or product has multiple named fields. Dictionaries are how Python represents a single structured record.",
+        "whenToUseIt": "Use a dictionary any time you're representing one thing with several named attributes, or need fast lookup by a unique key like a customer ID."
+      },
+      "businessScenario": {
+        "title": "Customer Records",
+        "narrative": "Support just pulled up a customer's record from the database, represented as a dictionary. They need to display specific fields, update the customer's loyalty tier after a recent purchase, and check whether an 'email_verified' field even exists on the record."
+      },
+      "guidedExample": [
+        {
+          "code": "customer = {\"name\": \"Priya Shah\", \"email\": \"priya@example.com\", \"tier\": \"silver\"}",
+          "explanation": "Curly braces define a dictionary; each key (like \"name\") maps to a value."
+        },
+        {
+          "code": "customer_name = customer[\"name\"]",
+          "explanation": "Square-bracket lookup with a key retrieves that field's value.",
+          "commonMistakes": ["customer[\"Name\"] (capital N) would raise a KeyError — dictionary keys are case-sensitive."]
+        },
+        {
+          "code": "customer[\"tier\"] = \"gold\"",
+          "explanation": "Assigning to an existing key updates its value — this is how you'd record the customer's tier upgrade.",
+          "bestPractice": "This same syntax also adds a brand-new key if it didn't exist before."
+        },
+        {
+          "code": "has_verified_field = \"email_verified\" in customer",
+          "explanation": "The `in` keyword checks whether a key exists in the dictionary, without raising an error if it doesn't.",
+          "commonMistakes": ["customer[\"email_verified\"] directly would raise a KeyError if that field was never set on this record."]
+        },
+        {
+          "code": "phone = customer.get(\"phone\", \"not on file\")",
+          "explanation": ".get() is a safer way to look up a key — it returns a default value instead of erroring if the key is missing."
+        }
+      ],
+      "challenge": {
+        "prompt": "Given `order = {\"order_id\": 4821, \"customer\": \"J. Alvarez\", \"total\": 89.50, \"status\": \"pending\"}`, retrieve the customer name into a variable `customer_name`. Update the order's status to \"shipped\". Check whether the key \"tracking_number\" exists in the order using `in`, storing the result in `has_tracking`. Then use .get() to retrieve \"tracking_number\" with a default of \"unassigned\" into a variable `tracking`. Print customer_name, order[\"status\"], has_tracking, and tracking.",
+        "starterCode": "order = {\"order_id\": 4821, \"customer\": \"J. Alvarez\", \"total\": 89.50, \"status\": \"pending\"}\n\ncustomer_name = \n\n# Update status to \"shipped\"\n\n\nhas_tracking = \ntracking = \n\nprint(customer_name, order[\"status\"], has_tracking, tracking)\n",
+        "validators": [
+          {
+            "kind": "variables",
+            "expected": {
+              "customer_name": "J. Alvarez",
+              "has_tracking": false,
+              "tracking": "unassigned"
+            }
+          }
+        ],
+        "hints": [
+          { "level": 1, "text": "customer_name = order[\"customer\"]. To update status, assign directly to order[\"status\"] with the new value." },
+          { "level": 2, "text": "has_tracking uses the `in` keyword against the dictionary. tracking uses order.get(\"tracking_number\", \"unassigned\")." },
+          { "level": 3, "text": "customer_name = order[\"customer\"], order[\"status\"] = \"shipped\", has_tracking = \"tracking_number\" in order, tracking = order.get(\"tracking_number\", \"unassigned\")" }
+        ],
+        "solutionCode": "order = {\"order_id\": 4821, \"customer\": \"J. Alvarez\", \"total\": 89.50, \"status\": \"pending\"}\n\ncustomer_name = order[\"customer\"]\n\norder[\"status\"] = \"shipped\"\n\nhas_tracking = \"tracking_number\" in order\ntracking = order.get(\"tracking_number\", \"unassigned\")\n\nprint(customer_name, order[\"status\"], has_tracking, tracking)",
+        "solutionExplanation": "customer_name is a direct key lookup. order[\"status\"] = \"shipped\" overwrites the existing status value in place. Since \"tracking_number\" was never set on this order, `in` correctly returns False, and .get() falls back to its default \"unassigned\" rather than raising a KeyError.",
+        "businessContext": "This exact pattern — safe lookups with .get() and existence checks with `in` — is essential whenever records in a real database don't all have the same fields populated, which is almost always the case.",
+        "alternativeSolution": "order.setdefault(\"tracking_number\", \"unassigned\") would both check and fill in the default directly into the dictionary in one step, if you wanted the missing field permanently recorded rather than just read.",
+        "bestPractices": [
+          "Prefer .get() with a default over direct [] lookup whenever a key might be missing.",
+          "Use `in` to check existence rather than wrapping a direct lookup in a try/except.",
+          "Updating a dictionary value uses the same [] syntax as reading it — just on the left side of an assignment."
+        ]
+      },
+      "quiz": [
+        {
+          "question": "What happens if you use order[\"tracking_number\"] directly and that key doesn't exist?",
+          "options": [
+            { "text": "It returns None", "correct": false },
+            { "text": "It returns an empty string", "correct": false },
+            { "text": "It raises a KeyError", "correct": true },
+            { "text": "It silently creates the key", "correct": false }
+          ],
+          "explanation": "Direct [] lookup on a missing key raises a KeyError — this is why .get() with a default is safer when a field might not exist."
+        },
+        {
+          "question": "What does order.get(\"phone\", \"not on file\") do if \"phone\" doesn't exist in order?",
+          "options": [
+            { "text": "Raises a KeyError", "correct": false },
+            { "text": "Returns None", "correct": false },
+            { "text": "Returns \"not on file\"", "correct": true },
+            { "text": "Adds \"phone\" to the dictionary automatically", "correct": false }
+          ],
+          "explanation": ".get()'s second argument is the default value returned when the key is missing — it never raises an error."
+        }
+      ],
+      "summary": {
+        "keyTakeaways": [
+          "Dictionaries store key-value pairs, accessed by key rather than position.",
+          "Direct [] lookup raises a KeyError on a missing key; .get() returns a safe default instead.",
+          "`in` checks key existence without risking an error."
+        ],
+        "commonMistakes": [
+          "Using direct [] lookup on fields that might not exist on every record.",
+          "Confusing dictionary keys with list indices — dictionaries aren't ordered by position."
+        ],
+        "interviewTips": [
+          "Explaining when to use .get() vs direct [] access is a common way interviewers probe for real experience with messy data."
+        ],
+        "realWorldApplications": [
+          "Customer/order records from a database or API are almost always represented as dictionaries (or lists of dictionaries) in Python."
+        ]
+      }
+    }
+  ]
+}

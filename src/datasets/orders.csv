@@ -1,0 +1,16 @@
+order_id,customer,product,category,quantity,unit_price,order_date
+1001,J. Alvarez,Wireless Mouse,Electronics,2,24.99,2026-01-03
+1002,M. Chen,Desk Lamp,Home,1,34.50,2026-01-04
+1003,P. Shah,USB-C Cable,Electronics,3,9.99,2026-01-05
+1004,J. Alvarez,Notebook Set,Office,4,6.25,2026-01-06
+1005,T. Nguyen,Desk Lamp,Home,1,34.50,2026-01-08
+1006,R. Kim,Wireless Mouse,Electronics,1,24.99,2026-01-09
+1007,M. Chen,Standing Mat,Home,1,45.00,2026-01-10
+1008,P. Shah,Notebook Set,Office,2,6.25,2026-01-11
+1009,J. Alvarez,USB-C Cable,Electronics,5,9.99,2026-01-13
+1010,T. Nguyen,Wireless Mouse,Electronics,2,24.99,2026-01-14
+1011,R. Kim,Desk Lamp,Home,2,34.50,2026-01-15
+1012,M. Chen,USB-C Cable,Electronics,1,9.99,2026-01-17
+1013,P. Shah,Standing Mat,Home,1,45.00,2026-01-18
+1014,J. Alvarez,Desk Lamp,Home,1,34.50,2026-01-20
+1015,T. Nguyen,Notebook Set,Office,3,6.25,2026-01-21

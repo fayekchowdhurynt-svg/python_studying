@@ -1,0 +1,111 @@
+{
+  "id": "module-06",
+  "order": 6,
+  "title": "Lists",
+  "businessDomain": "retail",
+  "xpReward": 100,
+  "lessons": [
+    {
+      "id": "module-06-lesson-01",
+      "title": "Working with Lists of Sales Data",
+      "estimatedMinutes": 20,
+      "businessDomain": "retail",
+      "learn": {
+        "whatItIs": "A list is an ordered, changeable collection of values. append() adds an item to the end, remove() deletes a specific value, indexing ([0], [-1]) accesses a specific position, and slicing ([1:3]) extracts a sub-range.",
+        "whyItMatters": "Lists are the most common way raw business data shows up in Python before it's loaded into more specialized tools like Pandas — a week of sales, a list of customer IDs, a batch of order totals.",
+        "whenToUseIt": "Use a list any time you have an ordered collection of similar values that you need to search, modify, or analyze."
+      },
+      "businessScenario": {
+        "title": "Daily Sales",
+        "narrative": "You're tracking daily sales for the current week. A late sale needs to be added, an incorrect entry needs to be removed, and management wants to know the highest single-day sales figure."
+      },
+      "guidedExample": [
+        {
+          "code": "sales = [1200, 950, 1430, 800]",
+          "explanation": "Four days of sales tracked so far this week."
+        },
+        {
+          "code": "sales.append(1100)",
+          "explanation": "append() adds a new value to the end of the list — here, a fifth day's late-reported sales.",
+          "commonMistakes": ["sales = sales.append(1100) — append() modifies the list in place and returns None, so assigning its result would wipe out your list."]
+        },
+        {
+          "code": "sales.remove(800)",
+          "explanation": "remove() deletes the first occurrence of a specific value from the list.",
+          "commonMistakes": ["remove() deletes by value, not position — remove(1) would try to delete the value 1, not the item at index 1."]
+        },
+        {
+          "code": "first_day = sales[0]\nlast_day = sales[-1]",
+          "explanation": "Indexing accesses a specific position — [0] is the first item, [-1] is conveniently the last item regardless of list length."
+        },
+        {
+          "code": "highest_day = max(sales)",
+          "explanation": "max() is a built-in function that returns the largest value in a list — no loop needed for this common case."
+        }
+      ],
+      "challenge": {
+        "prompt": "Given `sales = [640, 1820, 995, 1105, 730]`, append a late sale of `1250` to the list, then remove the value `730` from it. Then create `highest_day` holding the largest remaining value using max(), and `first_three` holding a slice of just the first three items in the list (after the append and remove). Print highest_day and first_three.",
+        "starterCode": "sales = [640, 1820, 995, 1105, 730]\n\n# Append 1250\n\n\n# Remove 730\n\n\nhighest_day = \nfirst_three = \n\nprint(highest_day, first_three)\n",
+        "validators": [
+          {
+            "kind": "variables",
+            "expected": { "highest_day": 1820, "first_three": [640, 1820, 995] }
+          }
+        ],
+        "hints": [
+          { "level": 1, "text": "sales.append(1250) adds to the end. sales.remove(730) deletes that specific value, wherever it is in the list." },
+          { "level": 2, "text": "highest_day uses the built-in max() function on the list. first_three is a slice using [0:3] or equivalently [:3]." },
+          { "level": 3, "text": "sales.append(1250), sales.remove(730), highest_day = max(sales), first_three = sales[:3]" }
+        ],
+        "solutionCode": "sales = [640, 1820, 995, 1105, 730]\n\nsales.append(1250)\n\nsales.remove(730)\n\nhighest_day = max(sales)\nfirst_three = sales[:3]\n\nprint(highest_day, first_three)",
+        "solutionExplanation": "After appending 1250 and removing 730, sales is [640, 1820, 995, 1105, 1250]. max() finds 1820 as the highest value. sales[:3] slices the first three elements: [640, 1820, 995].",
+        "businessContext": "append/remove/slice is the standard toolkit for maintaining a running dataset in memory — adding new records, correcting errors, and pulling specific sub-ranges for reporting.",
+        "alternativeSolution": "Rather than remove() (which deletes by value), you could use del sales[index] or sales.pop(index) if you know the position instead of the value — useful when values might repeat.",
+        "bestPractices": [
+          "append() and remove() modify the list in place — never assign their result back to the list variable.",
+          "Negative indices ([-1], [-2]) are the idiomatic way to access items from the end.",
+          "Prefer built-ins like max(), min(), and sum() over writing your own loop when they cover the case."
+        ]
+      },
+      "quiz": [
+        {
+          "question": "What does sales[-1] return?",
+          "options": [
+            { "text": "The first item in the list", "correct": false },
+            { "text": "The last item in the list", "correct": true },
+            { "text": "An error, since -1 is not a valid index", "correct": false },
+            { "text": "The item at index 1", "correct": false }
+          ],
+          "explanation": "Negative indexing counts from the end of the list, so -1 always refers to the last item regardless of the list's length."
+        },
+        {
+          "question": "What's wrong with writing sales = sales.append(1250)?",
+          "options": [
+            { "text": "Nothing, it's correct", "correct": false },
+            { "text": "append() returns None, so sales would become None", "correct": true },
+            { "text": "append() only works on strings", "correct": false },
+            { "text": "It would raise a syntax error", "correct": false }
+          ],
+          "explanation": "append() modifies the list in place and doesn't return the new list — it returns None. Assigning the result overwrites your list with None."
+        }
+      ],
+      "summary": {
+        "keyTakeaways": [
+          "append() and remove() modify a list in place; neither should be reassigned to the list variable.",
+          "Indexing accesses one position ([0], [-1]); slicing ([a:b]) extracts a sub-range.",
+          "Built-in functions like max(), min(), and sum() cover common list calculations without writing a loop."
+        ],
+        "commonMistakes": [
+          "Reassigning a list to the result of append()/remove(), which are None-returning in-place operations.",
+          "Confusing remove() (deletes by value) with deleting by index."
+        ],
+        "interviewTips": [
+          "Knowing the difference between in-place list methods and ones that return a new value is a frequent early screening question."
+        ],
+        "realWorldApplications": [
+          "Maintaining running datasets in memory, correcting bad entries, and pulling specific date ranges via slicing are everyday analyst tasks."
+        ]
+      }
+    }
+  ]
+}

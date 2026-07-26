@@ -1,0 +1,113 @@
+{
+  "id": "module-02",
+  "order": 2,
+  "title": "Data Types",
+  "businessDomain": "retail",
+  "xpReward": 100,
+  "lessons": [
+    {
+      "id": "module-02-lesson-01",
+      "title": "Fixing Mismatched Data Types",
+      "estimatedMinutes": 20,
+      "businessDomain": "retail",
+      "learn": {
+        "whatItIs": "Every value in Python has a type — str (text), int (whole numbers), float (decimals), bool (True/False), and list (an ordered collection). Python decides the type automatically based on how you write the value.",
+        "whyItMatters": "Data imported from spreadsheets, forms, or APIs is often typed wrong — a customer's age imported as \"34\" (a string) instead of 34 (an int). Wrong types silently break math and comparisons.",
+        "whenToUseIt": "Check and fix types any time data enters your program from an external source — a CSV, a form submission, an API response."
+      },
+      "businessScenario": {
+        "title": "Customer Database",
+        "narrative": "Your company's signup form saved a new customer's data with the wrong types: age came in as text, and 'is_member' came in as the string \"True\" instead of a real boolean. Reports built on this data are now failing. You need to correct the types before the record can be used."
+      },
+      "guidedExample": [
+        {
+          "code": "raw_age = \"34\"",
+          "explanation": "This is what came in from the form — a string that looks like a number, but Python treats it as text.",
+          "commonMistakes": ["Trying to do raw_age + 1 directly — this raises a TypeError because you can't add an int to a str."]
+        },
+        {
+          "code": "age = int(raw_age)",
+          "explanation": "int() converts a numeric-looking string into a real integer, so it can be used in math and comparisons.",
+          "bestPractice": "Always convert form/CSV input explicitly rather than assuming Python guessed right."
+        },
+        {
+          "code": "raw_is_member = \"True\"",
+          "explanation": "This looks like a boolean but it's still just the 4-character string \"True\".",
+          "commonMistakes": ["bool(\"False\") actually returns True! Any non-empty string is truthy — this is a classic bug."]
+        },
+        {
+          "code": "is_member = raw_is_member == \"True\"",
+          "explanation": "Comparing the string to the literal text \"True\" gives a real boolean — the correct way to convert string flags to bool.",
+          "bestPractice": "Never use bool() to convert a string that represents True/False — compare it instead."
+        },
+        {
+          "code": "print(age, type(age), is_member, type(is_member))",
+          "explanation": "type() lets you confirm the actual type of a variable — useful for debugging data issues like this."
+        }
+      ],
+      "challenge": {
+        "prompt": "A customer record arrived with `raw_price = \"49.99\"` (should be a float) and `raw_in_stock = \"False\"` (should be a bool). Convert raw_price into a float variable called `price`, and correctly convert raw_in_stock into a boolean variable called `in_stock`. Print both.",
+        "starterCode": "raw_price = \"49.99\"\nraw_in_stock = \"False\"\n\n# Convert raw_price to a float\nprice = \n\n# Convert raw_in_stock to a real boolean (don't just use bool())\nin_stock = \n\nprint(price, in_stock)\n",
+        "validators": [
+          {
+            "kind": "variables",
+            "expected": { "price": 49.99, "in_stock": false }
+          }
+        ],
+        "hints": [
+          { "level": 1, "text": "float() converts a numeric string to a decimal number, the same way int() converts to a whole number." },
+          { "level": 2, "text": "For in_stock, don't use bool(raw_in_stock) — that always returns True for any non-empty string. Compare raw_in_stock to the string \"True\" instead." },
+          { "level": 3, "text": "price = float(raw_price), in_stock = raw_in_stock == \"True\"" }
+        ],
+        "solutionCode": "raw_price = \"49.99\"\nraw_in_stock = \"False\"\n\nprice = float(raw_price)\n\nin_stock = raw_in_stock == \"True\"\n\nprint(price, in_stock)",
+        "solutionExplanation": "float() handles the numeric conversion directly. For in_stock, comparing the raw string to \"True\" is the only reliable way to get a correct boolean — bool(\"False\") would incorrectly return True since it's a non-empty string.",
+        "businessContext": "This exact bug — using bool() on a string flag — is one of the most common real-world data import errors, and it fails silently (no error, just wrong data), which makes it dangerous.",
+        "alternativeSolution": "For more robust parsing of many possible truthy strings (\"true\", \"1\", \"yes\"), you'd lowercase the string and check membership in a set: raw_in_stock.lower() in {\"true\", \"1\", \"yes\"}.",
+        "bestPractices": [
+          "Never assume bool(some_string) does what you want — it almost never does.",
+          "Convert external data types explicitly and immediately, before using the values.",
+          "Use type() during debugging to confirm what type a variable actually is."
+        ]
+      },
+      "quiz": [
+        {
+          "question": "What does bool(\"False\") evaluate to in Python?",
+          "options": [
+            { "text": "False", "correct": false },
+            { "text": "True", "correct": true },
+            { "text": "An error", "correct": false },
+            { "text": "None", "correct": false }
+          ],
+          "explanation": "Any non-empty string is truthy in Python, including the string \"False\" — this is why you must compare the string to \"True\" instead of calling bool() on it."
+        },
+        {
+          "question": "Which function converts the string \"49.99\" into a usable decimal number?",
+          "options": [
+            { "text": "int()", "correct": false },
+            { "text": "str()", "correct": false },
+            { "text": "float()", "correct": true },
+            { "text": "bool()", "correct": false }
+          ],
+          "explanation": "float() parses numeric strings (including decimals) into a Python float."
+        }
+      ],
+      "summary": {
+        "keyTakeaways": [
+          "int(), float(), and str() explicitly convert between types.",
+          "bool() on a string almost never does what you want — compare strings directly instead.",
+          "type() reveals a variable's actual type, useful for debugging."
+        ],
+        "commonMistakes": [
+          "Assuming data from a CSV or form is already the right type.",
+          "Using bool(\"False\") expecting False, and getting True instead."
+        ],
+        "interviewTips": [
+          "Interviewers love asking 'what does bool(\"False\") return' — knowing the answer signals real hands-on experience with messy data."
+        ],
+        "realWorldApplications": [
+          "Every CSV import, form submission, and API response needs type validation before it's safe to use in calculations."
+        ]
+      }
+    }
+  ]
+}

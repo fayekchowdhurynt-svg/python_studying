@@ -1,0 +1,122 @@
+{
+  "id": "module-12",
+  "order": 12,
+  "title": "Mini Capstone Project",
+  "businessDomain": "retail",
+  "xpReward": 200,
+  "lessons": [
+    {
+      "id": "module-12-lesson-01",
+      "title": "E-Commerce Analytics Capstone",
+      "estimatedMinutes": 30,
+      "businessDomain": "retail",
+      "learn": {
+        "whatItIs": "This capstone combines everything so far — Pandas loading and exploration, cleaning concepts, groupby aggregation, and vectorized column math — into one realistic end-to-end analysis on a single dataset.",
+        "whyItMatters": "Real analyst work is rarely a single isolated technique — it's a sequence of steps (load, derive a column, aggregate, compare) chained together to answer a business question, exactly like this.",
+        "whenToUseIt": "This is the shape of almost any 'give me the numbers' request from a stakeholder: several related questions, answered from one dataset, in one sitting."
+      },
+      "businessScenario": {
+        "title": "E-Commerce Analytics",
+        "narrative": "Leadership wants a full picture of the last two months of order activity: total revenue, the average value of an order, which customer has spent the most, which product sells the most units, and how revenue compares month over month."
+      },
+      "guidedExample": [
+        {
+          "code": "import pandas as pd\norders = pd.read_csv(\"orders.csv\")",
+          "explanation": "Start every analysis the same way: load the data first."
+        },
+        {
+          "code": "orders[\"revenue\"] = orders[\"quantity\"] * orders[\"unit_price\"]",
+          "explanation": "This creates a brand-new column by multiplying two existing columns together — a vectorized operation applied to every row at once.",
+          "bestPractice": "Deriving a 'revenue' column once, up front, means every later calculation can just reference it directly."
+        },
+        {
+          "code": "total_revenue = orders[\"revenue\"].sum()",
+          "explanation": ".sum() adds up every value in the column — the simplest possible aggregation."
+        },
+        {
+          "code": "revenue_by_customer = orders.groupby(\"customer\")[\"revenue\"].sum()",
+          "explanation": "groupby() splits the data into groups (here, by customer) and applies an aggregation (sum) to each group separately — this is the core tool for 'who/what has the most' business questions.",
+          "commonMistakes": ["Forgetting groupby() needs an aggregation afterward (.sum(), .mean(), etc.) — groupby() alone doesn't produce a usable result by itself."]
+        },
+        {
+          "code": "best_customer = revenue_by_customer.idxmax()",
+          "explanation": "idxmax() returns the label (here, the customer name) associated with the largest value — exactly what's needed to answer 'who is the best customer'."
+        }
+      ],
+      "challenge": {
+        "prompt": "orders.csv has been loaded for you as `orders`, covering January and February. First create a `revenue` column (quantity times unit_price). Then calculate: `total_revenue` (sum of revenue), `average_order_value` (mean of revenue), `best_customer` (the customer name with the highest total revenue), `best_selling_product` (the product name with the highest total quantity sold), `jan_revenue` and `feb_revenue` (total revenue for January and February respectively — order_date is already a string like \"2026-01-03\", so you can check if it starts with \"2026-01\" or \"2026-02\"). Print all six.",
+        "starterCode": "import pandas as pd\n\norders = pd.read_csv(\"orders.csv\")\n\n# Create the revenue column\norders[\"revenue\"] = \n\ntotal_revenue = \naverage_order_value = \n\nbest_customer = \nbest_selling_product = \n\njan_revenue = \nfeb_revenue = \n\nprint(total_revenue, average_order_value, best_customer, best_selling_product, jan_revenue, feb_revenue)\n",
+        "packages": ["pandas"],
+        "files": {
+          "orders.csv": "order_id,customer,product,quantity,unit_price,order_date\n2001,J. Alvarez,Wireless Mouse,2,24.99,2026-01-03\n2002,M. Chen,Desk Lamp,1,34.50,2026-01-04\n2003,P. Shah,USB-C Cable,3,9.99,2026-01-05\n2004,J. Alvarez,Notebook Set,4,6.25,2026-01-06\n2005,T. Nguyen,Desk Lamp,1,34.50,2026-01-08\n2006,R. Kim,Wireless Mouse,1,24.99,2026-01-09\n2007,M. Chen,Notebook Set,2,6.25,2026-01-11\n2008,J. Alvarez,USB-C Cable,5,9.99,2026-01-13\n2009,T. Nguyen,Wireless Mouse,2,24.99,2026-01-14\n2010,R. Kim,Desk Lamp,2,34.50,2026-01-15\n2011,J. Alvarez,Wireless Mouse,3,24.99,2026-02-02\n2012,M. Chen,USB-C Cable,4,9.99,2026-02-05\n2013,P. Shah,Notebook Set,6,6.25,2026-02-09\n2014,T. Nguyen,Wireless Mouse,1,24.99,2026-02-14\n2015,J. Alvarez,Desk Lamp,2,34.50,2026-02-20\n"
+        },
+        "validators": [
+          {
+            "kind": "variables",
+            "expected": {
+              "total_revenue": 626.79,
+              "average_order_value": 41.786,
+              "best_customer": "J. Alvarez",
+              "best_selling_product": "Notebook Set",
+              "jan_revenue": 380.37,
+              "feb_revenue": 246.42
+            }
+          }
+        ],
+        "hints": [
+          { "level": 1, "text": "revenue is orders[\"quantity\"] * orders[\"unit_price\"]. total_revenue and average_order_value are .sum() and .mean() on that new column." },
+          { "level": 2, "text": "For best_customer and best_selling_product, use groupby() on the relevant column, aggregate with .sum(), then call .idxmax() on the result. For jan/feb revenue, filter orders using orders[\"order_date\"].str.startswith(\"2026-01\") (or \"2026-02\"), then sum that subset's revenue." },
+          { "level": 3, "text": "best_customer = orders.groupby(\"customer\")[\"revenue\"].sum().idxmax()\nbest_selling_product = orders.groupby(\"product\")[\"quantity\"].sum().idxmax()\njan_revenue = orders[orders[\"order_date\"].str.startswith(\"2026-01\")][\"revenue\"].sum()\nfeb_revenue = orders[orders[\"order_date\"].str.startswith(\"2026-02\")][\"revenue\"].sum()" }
+        ],
+        "solutionCode": "import pandas as pd\n\norders = pd.read_csv(\"orders.csv\")\n\norders[\"revenue\"] = orders[\"quantity\"] * orders[\"unit_price\"]\n\ntotal_revenue = orders[\"revenue\"].sum()\naverage_order_value = orders[\"revenue\"].mean()\n\nbest_customer = orders.groupby(\"customer\")[\"revenue\"].sum().idxmax()\nbest_selling_product = orders.groupby(\"product\")[\"quantity\"].sum().idxmax()\n\njan_revenue = orders[orders[\"order_date\"].str.startswith(\"2026-01\")][\"revenue\"].sum()\nfeb_revenue = orders[orders[\"order_date\"].str.startswith(\"2026-02\")][\"revenue\"].sum()\n\nprint(total_revenue, average_order_value, best_customer, best_selling_product, jan_revenue, feb_revenue)",
+        "solutionExplanation": "The revenue column is derived once, up front, and every subsequent calculation reuses it. groupby().sum().idxmax() is the standard three-step chain for 'which group has the highest total' — first split into groups, then aggregate each group, then find the label of the largest result. The January/February split uses string filtering on order_date since it's stored as text, then sums revenue within just that filtered subset.",
+        "businessContext": "This is a realistic, complete slice of what a stakeholder actually asks for: not one number, but a small bundle of related metrics pulled from the same underlying data in one sitting.",
+        "alternativeSolution": "Rather than string-matching on order_date, converting it to a real datetime with pd.to_datetime() and using .dt.month would be a more robust approach for a dataset spanning many years, though string matching is simpler for two known months.",
+        "bestPractices": [
+          "Derive a reusable column (like revenue) once, rather than recomputing quantity * unit_price in every later line.",
+          "groupby(...).agg().idxmax() is the standard pattern for 'which one is the highest' questions.",
+          "For anything beyond two hardcoded months, convert date strings to real datetime objects rather than relying on string matching."
+        ]
+      },
+      "quiz": [
+        {
+          "question": "What does .idxmax() return when called on the result of a groupby().sum()?",
+          "options": [
+            { "text": "The largest numeric value itself", "correct": false },
+            { "text": "The label (e.g. customer name) associated with the largest value", "correct": true },
+            { "text": "The row index of the original DataFrame", "correct": false },
+            { "text": "A count of how many groups exist", "correct": false }
+          ],
+          "explanation": "idxmax() returns the index label of the maximum value — after grouping by customer and summing revenue, that label is the customer name with the highest total."
+        },
+        {
+          "question": "Why derive a 'revenue' column once at the start rather than recalculating quantity * unit_price in every later step?",
+          "options": [
+            { "text": "It's required by Pandas syntax", "correct": false },
+            { "text": "It avoids repeating the same calculation and keeps later code simpler and consistent", "correct": true },
+            { "text": "It makes the CSV file smaller", "correct": false },
+            { "text": "There's no real benefit either way", "correct": false }
+          ],
+          "explanation": "Deriving the column once means every later aggregation (sum, groupby, filtering) can just reference orders[\"revenue\"] directly, keeping the analysis consistent and easier to read."
+        }
+      ],
+      "summary": {
+        "keyTakeaways": [
+          "Deriving a reusable column up front (revenue = quantity * unit_price) simplifies every calculation that follows.",
+          "groupby(...).sum().idxmax() is the standard pattern for 'which group has the highest total' questions.",
+          "A real analysis is usually several related questions answered from one dataset, not one isolated calculation."
+        ],
+        "commonMistakes": [
+          "Recalculating the same derived value repeatedly instead of storing it in a column once.",
+          "Forgetting that groupby() needs an aggregation method chained after it to produce a usable result."
+        ],
+        "interviewTips": [
+          "Take-home data assignments almost always look exactly like this capstone: several related business questions from one dataset."
+        ],
+        "realWorldApplications": [
+          "This is a realistic snapshot of a standard monthly or quarterly business review request."
+        ]
+      }
+    }
+  ]
+}

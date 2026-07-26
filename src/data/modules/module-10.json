@@ -1,0 +1,118 @@
+{
+  "id": "module-10",
+  "order": 10,
+  "title": "Pandas",
+  "businessDomain": "retail",
+  "xpReward": 130,
+  "lessons": [
+    {
+      "id": "module-10-lesson-01",
+      "title": "Exploring Retail Orders with Pandas",
+      "estimatedMinutes": 25,
+      "businessDomain": "retail",
+      "learn": {
+        "whatItIs": "Pandas is the standard Python library for working with tabular data (rows and columns), organized into a DataFrame. read_csv() loads a CSV file into a DataFrame; head(), tail(), info(), describe(), shape, and columns are the standard first moves for exploring any new dataset.",
+        "whyItMatters": "Almost every real analyst task starts with 'here's a CSV export, tell me what's in it.' These exploration methods are the very first thing you run on any new dataset, every time.",
+        "whenToUseIt": "Use Pandas any time your data has rows and columns — which is most business data: orders, customers, transactions, inventory."
+      },
+      "businessScenario": {
+        "title": "Retail Orders",
+        "narrative": "You've just been handed orders.csv, an export of recent orders you've never seen before. Before answering any business question, you need to understand the shape and structure of the data — how many rows, what columns exist, and what the values actually look like."
+      },
+      "guidedExample": [
+        {
+          "code": "import pandas as pd",
+          "explanation": "pd is the near-universal convention for importing Pandas."
+        },
+        {
+          "code": "orders = pd.read_csv(\"orders.csv\")",
+          "explanation": "read_csv() loads a CSV file from disk into a DataFrame — a table-like structure with labeled rows and columns."
+        },
+        {
+          "code": "orders.head()",
+          "explanation": "head() shows the first 5 rows by default — the fastest way to sanity-check that the data loaded correctly.",
+          "bestPractice": "Always look at head() immediately after loading any new dataset, before doing anything else."
+        },
+        {
+          "code": "orders.shape",
+          "explanation": "shape returns a (rows, columns) tuple — an immediate sense of the dataset's size.",
+          "commonMistakes": ["shape is a property, not a method — orders.shape(), with parentheses, raises a TypeError."]
+        },
+        {
+          "code": "orders.describe()",
+          "explanation": "describe() gives summary statistics (mean, min, max, etc.) for every numeric column at once — a fast way to spot outliers or data issues."
+        }
+      ],
+      "challenge": {
+        "prompt": "orders.csv has been loaded for you as `orders`. Store the number of rows in a variable `row_count` (using shape), store a list of the DataFrame's column names in `column_names` (using .columns converted to a list with list()), and store the total number of unique customers in `unique_customers` (using the 'customer' column's .nunique() method). Print all three.",
+        "starterCode": "import pandas as pd\n\norders = pd.read_csv(\"orders.csv\")\n\nrow_count = \ncolumn_names = \nunique_customers = \n\nprint(row_count, column_names, unique_customers)\n",
+        "packages": ["pandas"],
+        "files": {
+          "orders.csv": "order_id,customer,product,category,quantity,unit_price,order_date\n1001,J. Alvarez,Wireless Mouse,Electronics,2,24.99,2026-01-03\n1002,M. Chen,Desk Lamp,Home,1,34.50,2026-01-04\n1003,P. Shah,USB-C Cable,Electronics,3,9.99,2026-01-05\n1004,J. Alvarez,Notebook Set,Office,4,6.25,2026-01-06\n1005,T. Nguyen,Desk Lamp,Home,1,34.50,2026-01-08\n1006,R. Kim,Wireless Mouse,Electronics,1,24.99,2026-01-09\n1007,M. Chen,Standing Mat,Home,1,45.00,2026-01-10\n1008,P. Shah,Notebook Set,Office,2,6.25,2026-01-11\n1009,J. Alvarez,USB-C Cable,Electronics,5,9.99,2026-01-13\n1010,T. Nguyen,Wireless Mouse,Electronics,2,24.99,2026-01-14\n1011,R. Kim,Desk Lamp,Home,2,34.50,2026-01-15\n1012,M. Chen,USB-C Cable,Electronics,1,9.99,2026-01-17\n1013,P. Shah,Standing Mat,Home,1,45.00,2026-01-18\n1014,J. Alvarez,Desk Lamp,Home,1,34.50,2026-01-20\n1015,T. Nguyen,Notebook Set,Office,3,6.25,2026-01-21\n"
+        },
+        "validators": [
+          {
+            "kind": "variables",
+            "expected": {
+              "row_count": 15,
+              "unique_customers": 5
+            }
+          }
+        ],
+        "hints": [
+          { "level": 1, "text": "orders.shape returns (rows, columns) — row_count is the first item, so use orders.shape[0]." },
+          { "level": 2, "text": "column_names is list(orders.columns). unique_customers uses orders[\"customer\"].nunique()." },
+          { "level": 3, "text": "row_count = orders.shape[0], column_names = list(orders.columns), unique_customers = orders[\"customer\"].nunique()" }
+        ],
+        "solutionCode": "import pandas as pd\n\norders = pd.read_csv(\"orders.csv\")\n\nrow_count = orders.shape[0]\ncolumn_names = list(orders.columns)\nunique_customers = orders[\"customer\"].nunique()\n\nprint(row_count, column_names, unique_customers)",
+        "solutionExplanation": "orders.shape[0] pulls just the row count out of the (rows, columns) tuple. orders.columns returns a special Index object; wrapping it in list() converts it to a plain Python list. .nunique() counts distinct values in a column — here, distinct customer names.",
+        "businessContext": "This exact sequence — shape, columns, nunique on a key field — is the standard first five minutes with any dataset you've never seen before, before any real analysis begins.",
+        "alternativeSolution": "len(orders) is a common shorthand for orders.shape[0] when you only need the row count and not the column count.",
+        "bestPractices": [
+          "Always run head(), shape, and describe() immediately after loading any new dataset.",
+          "columns is a property (no parentheses); nunique() is a method (with parentheses) — mixing these up is a common early mistake.",
+          "Check nunique() on key identifier columns to sanity-check how many distinct customers/products/etc. you're actually working with."
+        ]
+      },
+      "quiz": [
+        {
+          "question": "What does orders.shape return?",
+          "options": [
+            { "text": "The column names", "correct": false },
+            { "text": "A (rows, columns) tuple", "correct": true },
+            { "text": "The first 5 rows", "correct": false },
+            { "text": "Summary statistics", "correct": false }
+          ],
+          "explanation": "shape returns a tuple of (number of rows, number of columns) — a quick way to gauge dataset size."
+        },
+        {
+          "question": "What does .nunique() do when called on a DataFrame column?",
+          "options": [
+            { "text": "Returns the sum of all values", "correct": false },
+            { "text": "Returns the count of distinct (unique) values", "correct": true },
+            { "text": "Removes duplicate rows from the whole DataFrame", "correct": false },
+            { "text": "Returns the column's data type", "correct": false }
+          ],
+          "explanation": ".nunique() counts how many distinct values exist in that column — for example, how many unique customers appear across many orders."
+        }
+      ],
+      "summary": {
+        "keyTakeaways": [
+          "pd.read_csv() loads a CSV into a DataFrame, Pandas' core table structure.",
+          "head(), shape, columns, and describe() are the standard first checks on any new dataset.",
+          "shape and columns are properties (no parentheses); nunique() and head() are methods (with parentheses)."
+        ],
+        "commonMistakes": [
+          "Calling orders.shape() with parentheses, which raises a TypeError since shape is a property.",
+          "Skipping the initial exploration steps and jumping straight into analysis on data you haven't actually looked at."
+        ],
+        "interviewTips": [
+          "Interviewers commonly ask 'what's the first thing you do with a new dataset' — head(), shape, describe(), and info() is the expected answer."
+        ],
+        "realWorldApplications": [
+          "This exact exploration sequence runs at the start of essentially every real-world data analysis task."
+        ]
+      }
+    }
+  ]
+}

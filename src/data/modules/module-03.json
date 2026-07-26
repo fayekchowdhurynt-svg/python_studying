@@ -1,0 +1,117 @@
+{
+  "id": "module-03",
+  "order": 3,
+  "title": "Operators",
+  "businessDomain": "retail",
+  "xpReward": 100,
+  "lessons": [
+    {
+      "id": "module-03-lesson-01",
+      "title": "Calculating Profit with Operators",
+      "estimatedMinutes": 20,
+      "businessDomain": "retail",
+      "learn": {
+        "whatItIs": "Operators perform calculations on values: + - * / for arithmetic, % for remainder (modulus), ** for exponents, and // for floor division (division that rounds down to a whole number).",
+        "whyItMatters": "Nearly every business metric — profit, margin, tax, discounts — is just operators applied to raw numbers in the right order.",
+        "whenToUseIt": "Use arithmetic operators any time you're deriving a new number from existing numbers — which is most of data analysis."
+      },
+      "businessScenario": {
+        "title": "Retail Profit Calculator",
+        "narrative": "Finance wants a quick profit calculation for a product line: revenue was $12,500 and costs were $8,750. They also want to know how many complete $25 gift cards could be funded from the profit, and what's left over."
+      },
+      "guidedExample": [
+        {
+          "code": "revenue = 12500\ncost = 8750",
+          "explanation": "The two raw numbers finance gave you."
+        },
+        {
+          "code": "profit = revenue - cost",
+          "explanation": "Simple subtraction gives the profit.",
+          "bestPractice": "Name variables after the business concept (profit), not the operation (difference)."
+        },
+        {
+          "code": "profit_margin = profit / revenue",
+          "explanation": "Division gives the margin as a decimal fraction (e.g. 0.3 = 30%).",
+          "commonMistakes": ["Forgetting that this returns a fraction, not a percentage — you'd multiply by 100 to display it as a percent."]
+        },
+        {
+          "code": "full_gift_cards = profit // 25",
+          "explanation": "Floor division (//) divides and rounds down to a whole number — exactly what's needed to count 'how many complete $25 cards fit'.",
+          "commonMistakes": ["Using regular division (/) here would give a decimal like 150.0, not a usable count of whole cards."]
+        },
+        {
+          "code": "leftover = profit % 25",
+          "explanation": "Modulus (%) gives the remainder after dividing — the amount left over after funding as many full gift cards as possible."
+        }
+      ],
+      "challenge": {
+        "prompt": "A different product line had revenue of $9,400 and costs of $6,200. Calculate `profit` (revenue minus cost), `profit_margin` (profit divided by revenue), `full_bonuses` (how many complete $50 employee bonuses the profit could fund, using floor division), and `leftover` (the remainder after funding those bonuses, using modulus).",
+        "starterCode": "revenue = 9400\ncost = 6200\n\nprofit = \nprofit_margin = \nfull_bonuses = \nleftover = \n\nprint(profit, profit_margin, full_bonuses, leftover)\n",
+        "validators": [
+          {
+            "kind": "variables",
+            "expected": {
+              "profit": 3200,
+              "profit_margin": 0.3404255319148936,
+              "full_bonuses": 64,
+              "leftover": 0
+            }
+          }
+        ],
+        "hints": [
+          { "level": 1, "text": "profit is just subtraction. profit_margin is profit divided by revenue using regular division (/)." },
+          { "level": 2, "text": "full_bonuses needs floor division (//) against 50, since you want a whole number of complete bonuses, not a decimal." },
+          { "level": 3, "text": "profit = revenue - cost, profit_margin = profit / revenue, full_bonuses = profit // 50, leftover = profit % 50" }
+        ],
+        "solutionCode": "revenue = 9400\ncost = 6200\n\nprofit = revenue - cost\nprofit_margin = profit / revenue\nfull_bonuses = profit // 50\nleftover = profit % 50\n\nprint(profit, profit_margin, full_bonuses, leftover)",
+        "solutionExplanation": "profit uses regular subtraction. profit_margin uses regular division to get a decimal fraction. full_bonuses uses floor division (//) to get a whole count. leftover uses modulus (%) to get what's left after those whole bonuses are funded — floor division and modulus are always a matched pair for this kind of 'how many whole units, plus remainder' calculation.",
+        "businessContext": "Floor division and modulus together are the standard pattern behind any 'how many complete X fit into Y' business question — inventory pallets, batch sizes, payment installments.",
+        "alternativeSolution": "Python's divmod(profit, 50) returns both the floor-division result and the remainder as a pair in one call: full_bonuses, leftover = divmod(profit, 50).",
+        "bestPractices": [
+          "Use // (not /) whenever you need a whole-number count, not a decimal.",
+          "Modulus (%) and floor division (//) are almost always used together.",
+          "Keep each calculation in its own clearly-named variable rather than nesting expressions."
+        ]
+      },
+      "quiz": [
+        {
+          "question": "What does 17 // 5 evaluate to?",
+          "options": [
+            { "text": "3.4", "correct": false },
+            { "text": "3", "correct": true },
+            { "text": "2", "correct": false },
+            { "text": "3.0", "correct": false }
+          ],
+          "explanation": "Floor division rounds down to the nearest whole number: 17 / 5 is 3.4, and floor division drops the decimal, giving 3."
+        },
+        {
+          "question": "What does 17 % 5 evaluate to?",
+          "options": [
+            { "text": "3.4", "correct": false },
+            { "text": "3", "correct": false },
+            { "text": "2", "correct": true },
+            { "text": "0", "correct": false }
+          ],
+          "explanation": "17 divided by 5 is 3 remainder 2 — modulus returns just the remainder, 2."
+        }
+      ],
+      "summary": {
+        "keyTakeaways": [
+          "/ always gives a decimal result, even if it divides evenly.",
+          "// (floor division) gives a whole-number result, rounded down.",
+          "% (modulus) gives the remainder — pairs naturally with //."
+        ],
+        "commonMistakes": [
+          "Using / when you actually need a whole-number count (use // instead).",
+          "Forgetting that profit_margin as a raw division result is a fraction, not a percentage."
+        ],
+        "interviewTips": [
+          "Being asked to explain the difference between /, //, and % is a very common warm-up technical screening question."
+        ],
+        "realWorldApplications": [
+          "Batch/pallet counting, payment installment calculations, and any 'how many whole units fit' business question."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "module-08",
+  "order": 8,
+  "title": "Functions",
+  "businessDomain": "retail",
+  "xpReward": 100,
+  "lessons": [
+    {
+      "id": "module-08-lesson-01",
+      "title": "Building Reusable Business Logic with Functions",
+      "estimatedMinutes": 20,
+      "businessDomain": "retail",
+      "learn": {
+        "whatItIs": "A function packages a block of code under a name, so it can be reused with different inputs (parameters) and hand back a result (return value), instead of copy-pasting the same logic everywhere.",
+        "whyItMatters": "Business rules — how tax is calculated, how a discount applies — get reused constantly across a codebase. Writing them once as a function means a rule change only needs to happen in one place.",
+        "whenToUseIt": "Turn a calculation into a function as soon as you'll need to run it more than once, or whenever it represents a distinct, nameable piece of business logic."
+      },
+      "businessScenario": {
+        "title": "Sales Tax Calculator",
+        "narrative": "Every order across the company needs sales tax calculated the same way. Right now developers are copy-pasting the tax formula everywhere, which caused a bug last quarter when one copy wasn't updated after a tax rate change. You're building a single reusable function instead."
+      },
+      "guidedExample": [
+        {
+          "code": "def calculate_tax(order_total, tax_rate=0.08):",
+          "explanation": "def starts a function definition. order_total is a required parameter; tax_rate has a default value of 0.08, so callers can omit it.",
+          "bestPractice": "Giving common values sensible defaults (like a standard 8% tax rate) makes the function easier to call correctly."
+        },
+        {
+          "code": "    tax = order_total * tax_rate",
+          "explanation": "Inside the function body, parameters behave like normal variables."
+        },
+        {
+          "code": "    return tax",
+          "explanation": "return sends a value back to wherever the function was called — without it, the function would implicitly return None.",
+          "commonMistakes": ["Using print(tax) instead of return tax — that displays the value but doesn't let the caller store or use it."]
+        },
+        {
+          "code": "tax_on_order = calculate_tax(250)",
+          "explanation": "Calling the function with just order_total uses the default tax_rate of 0.08.",
+          "bestPractice": "This is the whole point: the tax formula now lives in exactly one place."
+        },
+        {
+          "code": "tax_in_oregon = calculate_tax(250, tax_rate=0)",
+          "explanation": "Passing tax_rate explicitly overrides the default — useful for tax-free states."
+        }
+      ],
+      "challenge": {
+        "prompt": "Write a function `apply_discount(price, discount_percent=10)` that returns the price after applying a percentage discount (e.g. a 10 discount_percent on a 200 price returns 180.0). Then call it twice: once as `standard_discount = apply_discount(150)` using the default, and once as `member_discount = apply_discount(150, discount_percent=25)`. Print both.",
+        "starterCode": "def apply_discount(price, discount_percent=10):\n    # calculate the discount amount, then subtract it from price\n    \n\nstandard_discount = \nmember_discount = \n\nprint(standard_discount, member_discount)\n",
+        "validators": [
+          {
+            "kind": "function",
+            "functionName": "apply_discount",
+            "cases": [
+              { "args": [200], "expected": 180.0 },
+              { "args": [150], "expected": 135.0 },
+              { "args": [150, 25], "expected": 112.5 }
+            ]
+          },
+          {
+            "kind": "variables",
+            "expected": { "standard_discount": 135.0, "member_discount": 112.5 }
+          }
+        ],
+        "hints": [
+          { "level": 1, "text": "The discount amount is price times (discount_percent / 100). Subtract that from price and return the result." },
+          { "level": 2, "text": "Don't forget the 'return' keyword — without it the function gives back None instead of the discounted price." },
+          { "level": 3, "text": "def apply_discount(price, discount_percent=10):\n    discount_amount = price * (discount_percent / 100)\n    return price - discount_amount" }
+        ],
+        "solutionCode": "def apply_discount(price, discount_percent=10):\n    discount_amount = price * (discount_percent / 100)\n    return price - discount_amount\n\nstandard_discount = apply_discount(150)\nmember_discount = apply_discount(150, discount_percent=25)\n\nprint(standard_discount, member_discount)",
+        "solutionExplanation": "discount_percent / 100 converts the percentage into a decimal fraction, which is multiplied by price to get the discount amount, then subtracted from price. Calling apply_discount(150) uses the default 10% discount; passing discount_percent=25 explicitly overrides it for the member discount.",
+        "businessContext": "Centralizing a formula like this into one function is exactly what prevents the kind of bug described in the scenario — a rate change only needs to happen in the function body, not in every place it was ever copy-pasted.",
+        "alternativeSolution": "The whole calculation could be written as a single expression: return price * (1 - discount_percent / 100) — mathematically identical, just skips the intermediate discount_amount variable.",
+        "bestPractices": [
+          "Give parameters sensible default values when there's a common case.",
+          "Always use return to hand a value back — print() only displays it, it doesn't return anything usable.",
+          "A function should do one clearly-named thing, making its purpose obvious from its name alone."
+        ]
+      },
+      "quiz": [
+        {
+          "question": "What does a function return if it has no explicit 'return' statement?",
+          "options": [
+            { "text": "0", "correct": false },
+            { "text": "An empty string", "correct": false },
+            { "text": "None", "correct": true },
+            { "text": "It raises an error", "correct": false }
+          ],
+          "explanation": "Without an explicit return, Python functions implicitly return None."
+        },
+        {
+          "question": "What is the benefit of a default parameter value like discount_percent=10?",
+          "options": [
+            { "text": "It makes the function run faster", "correct": false },
+            { "text": "It lets callers omit that argument for the common case", "correct": true },
+            { "text": "It's required by Python syntax", "correct": false },
+            { "text": "It prevents the function from being called with different values", "correct": false }
+          ],
+          "explanation": "A default value means callers can invoke the function without specifying that argument, and it falls back to the default — while still allowing an override when needed."
+        }
+      ],
+      "summary": {
+        "keyTakeaways": [
+          "def defines a function; parameters are its inputs, return sends back its output.",
+          "Default parameter values make functions easier to call for the common case while still allowing overrides.",
+          "print() displays a value; return hands it back to the caller for further use — they are not interchangeable."
+        ],
+        "commonMistakes": [
+          "Using print() instead of return, then wondering why the 'result' variable is None.",
+          "Copy-pasting a calculation instead of writing it once as a function, leading to inconsistent updates later."
+        ],
+        "interviewTips": [
+          "Being asked to write a small function with a default argument is one of the most common live-coding warm-up exercises."
+        ],
+        "realWorldApplications": [
+          "Tax calculations, discount logic, unit conversions — any formula reused across a codebase belongs in a function."
+        ]
+      }
+    }
+  ]
+}
